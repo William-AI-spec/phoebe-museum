@@ -6811,7 +6811,7 @@ const Stage = (function () {
   const cam = new T.PerspectiveCamera(50, 1, 0.2, 400);
   function resize() {
     const w = innerWidth, h = innerHeight;
-    R.setPixelRatio(window.__prq = window.__prq || Math.min(devicePixelRatio || 1, 1.4)); R.setSize(w, h, false);
+    R.setPixelRatio(window.__prq = window.__prq || Math.min(devicePixelRatio || 1, 2)); R.setSize(w, h, false);
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
     cam.aspect = w / h; cam.updateProjectionMatrix();
   }
@@ -7569,7 +7569,6 @@ const WMW = 14, WMS = 7, WMH = 0.8, WMZ = -1.9, WM = { on: false, f: 'A', cut: f
           isc.userData = { onTap: tap }; icv.userData = { onTap: tap }; picks.push(isc, icv); spatial(iv, ig, { R: 14, gate: () => started, mood: 'pro' });
           spin.push(() => { const near = SP.gy !== undefined && SP.gy > FY + 3.5 && SP.x < -(WS + WL) + 0.5; if (!near && !iv.paused) iv.pause(); });
         }
-        if (sd < 0) songPanel(g, rfx - sd * 0.14, BY + 1.75, RZ + 3.05, -sd * Math.PI / 2, 2.4, 2.3);
         { const L = makeLift(sd > 0 ? 'E' : 'W', lcx, BY, RZ - RMHW - 2.2 - 2.4, 0, 'LIFT', 2.4); LOBS.push({ sd, x: lcx, depth: 2.4 }); makeStairs(sd > 0 ? 'Es' : 'Ws', lcx, BY, RZ + RMHW, 0, -1, 'STAIRS', 'TO DOME'); void L;
           spots = spots.filter(sp => Math.abs(sp[0] - lcx) > 1.9 || (sp[2] !== 0 && sp[2] !== Math.PI)); }
         let items = rph.map(id => ({ id }));
@@ -7611,6 +7610,7 @@ const WMW = 14, WMS = 7, WMH = 0.8, WMZ = -1.9, WM = { on: false, f: 'A', cut: f
         const draw = tt => { cx2.clearRect(0, 0, 1400, 400); cx2.font = font; cx2.textBaseline = 'middle'; lay.forEach(o => { const a = Math.max(0, Math.min(1, (tt - o.i * 0.4) / 0.7)); if (a <= 0) return; cx2.globalAlpha = a; cx2.shadowColor = 'rgba(255,170,40,' + (0.8 * a) + ')'; cx2.shadowBlur = 18; cx2.fillStyle = '#fff1c8'; cx2.fillText(o.w, o.x, o.y + (1 - a) * 10); }); cx2.shadowBlur = 0; const ra = Math.max(0, Math.min(1, (tt - lay.length * 0.4 - 0.2) / 0.9)); cx2.globalAlpha = ra; cx2.font = '600 38px ' + FONT; cx2.fillStyle = '#ffcf5a'; cx2.textAlign = 'center'; cx2.fillText('P H I L I P P I A N S   1 : 6', 700, 350); cx2.textAlign = 'left'; cx2.globalAlpha = 1; vt2.needsUpdate = true; };
         draw(0); const vm = new T.Mesh(new T.PlaneGeometry(6.7, 1.91), new T.MeshBasicMaterial({ map: vt2, transparent: true, depthWrite: false })); vm.position.set(-0.45, FY + 2.7, FZ2 + 0.1); fg.add(vm);
         let vT = -1, vDone = false; spin.push(o => { const inside = SP.z < FZ1 - 0.5 && SP.z > FZ2 && (SP.gy === undefined || SP.gy < FY + 3); if (inside) { if (vT < 0) { vT = 0; vDone = false; } if (!vDone) { vT += 0.016; draw(vT); if (vT > lay.length * 0.4 + 1.4) vDone = true; } } else if (SP.z > FZ0) { if (vT >= 0) { vT = -1; draw(0); } } }); }
+      songPanel(fg, CW2 - 0.12, FY + 1.75, FZ2 + 3.6, -Math.PI / 2, 2.2, 2.2);
       makeLift('dome', -CW2 - 2.2 - 2.4, FY, FZ1 - 4, Math.PI / 2, 'LIFT', 2.4); makeStairs('Ds', CW2, FY, FZ1 - 4, Math.PI / 2, 1, 'STAIRS', 'TO GALLERY');
       /* cake */
       const cakeG = new T.Group(); cakeG.position.set(0, FY, cz + 0.5); fg.add(cakeG); OB.push({ x: 0, z: cz + 0.5, r: 2.6 });
@@ -8282,6 +8282,7 @@ const WMW = 14, WMS = 7, WMH = 0.8, WMZ = -1.9, WM = { on: false, f: 'A', cut: f
     const ground = SP.gy === undefined || SP.gy < FY + 1; WM.hold = Math.max(0, (WM.hold || 0) - dt);
     if (!SP.inW && ground && !sit.on && back.open > 0.6 && Math.abs(SP.x - back.x) < 0.8 && SP.z < FZ2 - 0.05 && SP.z > FZ2 - 3) { SP.inW = true; WM.on = true; WM.f = 'A'; SP.gy = FY; SP.gyv = FY; }
     if (!SW.inW && (SP.inW ? WM.f === 'A' && FR.A && true : false) && back.open > 0.6 && Math.abs(SW.x - back.x) < 0.8 && SW.z < FZ2 - 0.05 && SW.z > FZ2 - 3) { SW.inW = true; SW.gy = FY; SW.gyv = FY; }
+    if (!SP.inW && !SW.inW) WM.f = 'A';
     if (SP.inW) { const f = FR[WM.f], Lp = wLoc(f, SP.x, SP.z); if (!SW.inW && Lp.w > 3.5) { const q = wWld(f, Lp.w - 1.4, 0); SW.x = q.x; SW.z = q.z; SW.px = SW.x; SW.pz = SW.z; SW.inW = true; SW.gy = FY; SW.gyv = FY; }
       if (f.key === 'A' && Lp.w > WMS) wormSwap(true); else if (f.key === 'B' && Lp.w < WMS) wormSwap(false); }
     /* from the start hall: the hidden door opens as she walks up to it, and the quiet corridor leads on to the chamber */
@@ -8298,7 +8299,7 @@ const WMW = 14, WMS = 7, WMH = 0.8, WMZ = -1.9, WM = { on: false, f: 'A', cut: f
   window.__dtcap = 0.05;
   let fpsE = 16.7, fpsN = 0, fpsHold = 0;
   function loop(now) {
-    let dt = Math.min(window.__dtcap, (now - last) / 1000); { const rm = Math.min(100, now - last); fpsE = fpsE * 0.96 + rm * 0.04; if (started && ++fpsN > 60) { fpsN = 0; const mx = Math.min(devicePixelRatio || 1, 1.4); if (fpsE > 25 && window.__prq > 0.8) { window.__prq = Math.max(0.8, window.__prq * 0.88); fpsHold = 5; resize(); } else if (fpsE < 17.5 && window.__prq < mx - 0.02 && --fpsHold < 0) { window.__prq = Math.min(mx, window.__prq * 1.06); resize(); } } } last = now;
+    let dt = Math.min(window.__dtcap, (now - last) / 1000); { const rm = Math.min(100, now - last); fpsE = fpsE * 0.96 + rm * 0.04; if (started && ++fpsN > 60) { fpsN = 0; const mx = Math.min(devicePixelRatio || 1, 2); if (fpsE > 40 && window.__prq > 1.3) { window.__prq = Math.max(1.3, window.__prq * 0.9); fpsHold = 8; resize(); } else if (fpsE < 19 && window.__prq < mx - 0.02 && --fpsHold < 0) { window.__prq = Math.min(mx, window.__prq * 1.05); resize(); } } } last = now;
     if (window.__dirFn) { if (window.__go > 0) { window.__go--; dt = window.__dtcap; } else dt = 0; }
     tNow += dt;
     if (window.__dirFn) window.__dirFn(dt, tNow);
@@ -8340,7 +8341,7 @@ const WMW = 14, WMS = 7, WMH = 0.8, WMZ = -1.9, WM = { on: false, f: 'A', cut: f
     function chamber() { return SP.z < FZ1 - 0.5 && SP.z > FZ2 && (SP.gy === undefined || SP.gy < FY + 3); }
     function arm() { if (armed) return; armed = true; try { init(); ac.resume(); el.src = all[0].src; const pr = el.play(); if (pr && pr.then) pr.then(() => { if (!live) { el.pause(); el.currentTime = 0; } }).catch(() => { }); } catch (e) { } }
     function start() { if (live) return; live = true; t0 = performance.now(); try { if (!ac) { init(); } ac.resume(); play(all[0]); } catch (e) { } }
-    window.__musicGo = start; window.__hmChoose = i => { if (!live || want || !all[i]) return false; sw = null; play(all[i]); return true; }; window.__hmList = () => all.map(h => h.t || '');
+    window.__musicGo = start; window.__hmChoose = i => { if (!live || !all[i] || (want && !all[i].b)) return false; sw = null; play(all[i]); return true; }; window.__hmList = () => all.map(h => h.t || '');
     const gb = document.getElementById('go'); if (gb) gb.addEventListener('click', arm);
     ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!live || !ac) return; if (ac.state !== 'running') ac.resume(); if (el && el.paused && vis && el.src) el.play().catch(() => { }); }, { passive: true }));
     document.addEventListener('visibilitychange', () => { vis = !document.hidden; if (!live || !el) return; if (!vis) el.pause(); else { ac.resume(); el.play().catch(() => { }); } });
